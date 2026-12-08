@@ -49,7 +49,7 @@ POSTHOG_HOST=https://us.posthog.com
 ```
 Registrar la tarea de un cliente nuevo:
 ```
-schtasks /Create /TN "Agencia\<cliente> semanal" /SC WEEKLY /D MON /ST 08:00 /TR "<agencia>\pluginsgencia\scripts\semanal.cmd <carpeta-del-proyecto>"
+schtasks /Create /TN "Agencia\<cliente> semanal" /SC WEEKLY /D MON /ST 08:00 /TR "<agencia>\plugins\agencia\scripts\semanal.cmd <carpeta-del-proyecto>"
 ```
 El analista (con LLM) es opcional: lee ese archivo de datos y solo agrega interpretación y "qué hacer".
 
