@@ -36,6 +36,23 @@ claude plugin install agencia@agencia --scope project
 Revisa con `claude plugin list` (debe decir `agencia@agencia … ✔ enabled`) y `/agents`.
 El plugin se lee en su lugar desde este repo: los cambios a agentes y habilidades aplican sin reinstalar.
 
+## Reporte semanal sin tokens (automático)
+Cada lunes a las 08:00 el Programador de tareas de Windows corre `plugins/agencia/scripts/semanal.cmd <carpeta-del-proyecto>`:
+consulta PostHog con las SQL de `clientes/<cliente>/consultas.json`, escribe `reportes/AAAA-MM-DD-datos.md`
+y hace commit y push al repo privado. No usa LLM.
+
+Requisito por proyecto, en `<proyecto>/.env.agencia` (git lo ignora; nunca en este repo):
+```
+POSTHOG_PERSONAL_API_KEY=<llave-personal>      # llave personal, alcance solo "query:read"
+POSTHOG_PROJECT_ID=<id-del-proyecto>
+POSTHOG_HOST=https://us.posthog.com
+```
+Registrar la tarea de un cliente nuevo:
+```
+schtasks /Create /TN "Agencia\<cliente> semanal" /SC WEEKLY /D MON /ST 08:00 /TR "<agencia>\pluginsgencia\scripts\semanal.cmd <carpeta-del-proyecto>"
+```
+El analista (con LLM) es opcional: lee ese archivo de datos y solo agrega interpretación y "qué hacer".
+
 ## Correr cada agente
 Desde la carpeta del proyecto del cliente. `--add-dir` deja que el agente escriba el reporte aquí.
 

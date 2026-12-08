@@ -16,7 +16,9 @@ nunca haces commit ni push, nunca escribes fuera de la carpeta de reportes del c
 ## Pasos
 1. Lee `<agencia>/clientes/<cliente>/ficha.md`. Si no existe, detente y dilo: hay que correr `/agencia:alta-de-cliente`.
 2. Carga la receta con la habilidad `agencia:reporte-semanal` y síguela al pie de la letra.
-3. PostHog (todo vía `mcp__posthog__exec`, solo lectura):
+3. **Ahorro de tokens:** si existe `reportes/*-datos.md` de esta semana (lo genera el script sin LLM cada lunes),
+   úsalo como fuente de cifras y consulta PostHog solo para lo que falte o haya fallado.
+   Si no existe, PostHog (todo vía `mcp__posthog__exec`, solo lectura):
    - Primero `learn -s "<palabras clave>"` y carga las guías que apliquen (p. ej. `learn analytics sql`).
    - Verifica que los eventos existen con `call read-data-schema {"query": {"kind": "events"}}`,
      y sus propiedades con `kind: "event_properties"`. **No adivines nombres:** usa solo los que confirmes.
