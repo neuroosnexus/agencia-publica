@@ -1,0 +1,5 @@
+{
+  "name": "agencia",
+  "version": "0.1.0",
+  "description": "Departamentos de la agencia: analista de métricas (PostHog) y SEO (claude-seo)."
+}

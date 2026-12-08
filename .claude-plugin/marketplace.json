@@ -1,0 +1,12 @@
+{
+  "name": "agencia",
+  "owner": { "name": "Agencia" },
+  "description": "Plugin interno de la agencia de marketing digital.",
+  "plugins": [
+    {
+      "name": "agencia",
+      "source": "./plugins/agencia",
+      "description": "Departamentos de la agencia: analista de métricas y SEO."
+    }
+  ]
+}

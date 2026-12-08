@@ -1,0 +1,7 @@
+# Nunca llaves ni credenciales en este repo
+.env
+.env.*
+*.key
+*.pem
+.mcp.json
+.claude/settings.local.json
