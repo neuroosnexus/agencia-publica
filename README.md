@@ -53,6 +53,13 @@ schtasks /Create /TN "Agencia\<cliente> semanal" /SC WEEKLY /D MON /ST 08:00 /TR
 ```
 El analista (con LLM) es opcional: lee ese archivo de datos y solo agrega interpretación y "qué hacer".
 
+## Avisar a Bing de páginas nuevas (IndexNow, sin tokens)
+El sitio sirve una llave pública en `https://<dominio>/<llave>.txt`. Tras publicar páginas nuevas:
+```
+node <agencia>/plugins/agencia/scripts/indexnow.mjs <dominio> <llave>
+```
+Envía todas las URLs del `sitemap.xml`. La llave de cada cliente se anota en su ficha.
+
 ## Correr cada agente
 Desde la carpeta del proyecto del cliente. `--add-dir` deja que el agente escriba el reporte aquí.
 
