@@ -60,6 +60,26 @@ node <agencia>/plugins/agencia/scripts/indexnow.mjs <dominio> <llave>
 ```
 Envía todas las URLs del `sitemap.xml`. La llave de cada cliente se anota en su ficha.
 
+## Analizar Reels y TikToks con solo el link (Gemini, capa gratuita)
+Pegas el link y recibes un análisis: gancho, estructura, textos en pantalla, audio, CTA y 3 ideas para replicarlo.
+yt-dlp descarga el video a una carpeta temporal, Gemini lo ve y lo escucha completo, y al terminar se borra.
+
+Instalar (una vez):
+```
+winget install yt-dlp.yt-dlp
+setx GEMINI_API_KEY "<tu-llave>"      # gratis en https://aistudio.google.com/apikey
+```
+Cierra y abre la terminal. Después:
+```
+node <agencia>/plugins/agencia/scripts/analizar-video.mjs            # pega links uno tras otro; "salir" para terminar
+node <agencia>/plugins/agencia/scripts/analizar-video.mjs <link>     # un solo video
+```
+Opcional: `GEMINI_MODEL` (por defecto `gemini-2.5-flash`), `VIDEO_PROMPT` (tu propia pregunta) y
+`VIDEO_COOKIES=firefox` si Instagram pide iniciar sesión (usa la sesión de ese navegador; mejor con una cuenta secundaria).
+
+Límites: videos de hasta 14 MB (un Reel o TikTok normal pesa menos). Si un sitio cambia y deja de descargar: `winget upgrade yt-dlp.yt-dlp`.
+En la capa gratuita Google puede usar lo que envías para mejorar sus productos: úsala con videos públicos, no con material privado de clientes.
+
 ## Correr cada agente
 Desde la carpeta del proyecto del cliente. `--add-dir` deja que el agente escriba el reporte aquí.
 
